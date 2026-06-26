@@ -1,0 +1,789 @@
+{
+  "note": "This file shows one complete V3 SFT training example. training_input is the prompt sent to the model; training_target is the assistant target. The prompt uses semantic_state. Raw numeric state is kept only for audit/debugging and is not directly inserted into the prompt.",
+  "training_input": "Given the real-time Dota 2 game state, act as the macro-strategy assistant for the perspective team and provide a decision suggestion.\n\n# Game State\n<game_state>\n{\n  \"decision_context\": [\n    \"Use only the visible historical state above.\",\n    \"Prefer objectives after favorable fights or map-control gains.\",\n    \"Respect defensive pressure when own structures are threatened.\",\n    \"Use Vision or Rune as secondary actions when they support the main plan.\"\n  ],\n  \"enemy_profile\": {\n    \"heroes\": [\n      \"Riki\",\n      \"Axe\",\n      \"Razor\",\n      \"Silencer\",\n      \"Venomancer\"\n    ],\n    \"most_farmed_heroes\": [\n      {\n        \"farm_level\": \"very high\",\n        \"hero\": \"Razor\",\n        \"key_items\": [\n          \"Satanic\",\n          \"Boots of Travel\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"bottom\",\n        \"role\": \"safe-lane/core-side role\"\n      },\n      {\n        \"farm_level\": \"high\",\n        \"hero\": \"Riki\",\n        \"key_items\": [\n          \"Aghanim's Shard\",\n          \"Crystalys\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      }\n    ],\n    \"recent_critical_items\": [\n      \"Black King Bar\",\n      \"Aghanim's Scepter\",\n      \"Glimmer Cape\"\n    ],\n    \"strongest_gold_heroes\": [\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Razor\",\n        \"key_items\": [\n          \"Satanic\",\n          \"Boots of Travel\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"bottom\",\n        \"role\": \"safe-lane/core-side role\"\n      },\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Riki\",\n        \"key_items\": [\n          \"Aghanim's Shard\",\n          \"Crystalys\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      }\n    ]\n  },\n  \"match\": {\n    \"enemy_team\": \"Dire\",\n    \"match_id\": 8842283685,\n    \"perspective_team\": \"Radiant\",\n    \"phase\": \"late\",\n    \"time\": \"41.5 minutes\"\n  },\n  \"overall_situation\": {\n    \"building_notes\": [\n      \"tower losses are even\",\n      \"no barracks have fallen yet\"\n    ],\n    \"gold_status\": \"large lead\",\n    \"roshan_history\": \"Roshan has not been secured yet\",\n    \"xp_status\": \"overwhelming deficit\"\n  },\n  \"recent_map_events\": {\n    \"recent_enemy_kills\": [\n      \"Tidehunter\",\n      \"Arc Warden\",\n      \"Techies\"\n    ],\n    \"recent_fight\": {\n      \"casualty_trade\": \"slightly favorable casualty trade\",\n      \"gold_trade\": \"roughly even\",\n      \"summary\": \"last recent fight was favorable\"\n    },\n    \"recent_objectives\": [],\n    \"recent_team_kills\": [\n      \"Axe\",\n      \"Venomancer\",\n      \"Razor\"\n    ],\n    \"rune_activity\": {\n      \"latest_runes\": [\n        \"bounty rune\",\n        \"haste rune\",\n        \"bounty rune\"\n      ],\n      \"summary\": \"a few recent rune pickups\"\n    },\n    \"vision_activity\": {\n      \"latest_events\": [\n        {\n          \"area\": \"south-east jungle or bottom-side area\",\n          \"event\": \"sentry ward placed\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"north-west jungle or top-side area\",\n          \"event\": \"observer ward placed\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"river or central map area\",\n          \"event\": \"sentry ward removed or expired\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"river or central map area\",\n          \"event\": \"sentry ward removed or expired\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"south-west jungle or bottom-side area\",\n          \"event\": \"observer ward placed\",\n          \"hero\": \"Ring Master\"\n        }\n      ],\n      \"summary\": \"many recent ward or deward events\"\n    }\n  },\n  \"team_profile\": {\n    \"heroes\": [\n      \"Ring Master\",\n      \"Tidehunter\",\n      \"Phantom Lancer\",\n      \"Techies\",\n      \"Arc Warden\"\n    ],\n    \"most_farmed_heroes\": [\n      {\n        \"farm_level\": \"very high\",\n        \"hero\": \"Phantom Lancer\",\n        \"key_items\": [\n          \"Manta\",\n          \"Aghanim's Scepter\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"top\",\n        \"role\": \"safe-lane/core-side role\"\n      },\n      {\n        \"farm_level\": \"high\",\n        \"hero\": \"Arc Warden\",\n        \"key_items\": [\n          \"Force Staff\",\n          \"Hurricane Pike\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      }\n    ],\n    \"recent_critical_items\": [\n      \"Aghanim's Shard\"\n    ],\n    \"recent_growth\": {\n      \"farm\": \"very high\",\n      \"gold\": \"large lead\",\n      \"xp\": \"overwhelming lead\"\n    },\n    \"strongest_gold_heroes\": [\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Arc Warden\",\n        \"key_items\": [\n          \"Force Staff\",\n          \"Hurricane Pike\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      },\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Phantom Lancer\",\n        \"key_items\": [\n          \"Manta\",\n          \"Aghanim's Scepter\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"top\",\n        \"role\": \"safe-lane/core-side role\"\n      }\n    ]\n  }\n}\n</game_state>\n\n# Thinking Aspects\nAnalyze map state, hero development, economy, tower status, objective timing, vision, recent fights, team composition, risk-reward balance, and special scenarios such as advantage, disadvantage, Roshan contest, high-ground defense, and base race.\n\n# Decision Selection\nAfter reasoning, choose the closest 1-2 non-mutually-exclusive actions from the candidate actions. Put reasoning inside <think></think>. Put action suggestions separated by \",\" inside <answer></answer>.\n\n<action_candidates>\nRoshan, Push Top Tower, Push Mid Tower, Push Bot Tower, Push Barracks, Push Ancient, Defend Top Tower, Defend Mid Tower, Defend Bot Tower, Defend Barracks, Defend Ancient, Team Fight, Pickoff, Vision, Rune, Farm\n</action_candidates>",
+  "training_target": "<think>In the late game, the best macro action is Roshan. Objective timing and recent map control make Roshan the highest-value neutral objective. The perspective team has a large lead in gold and a overwhelming deficit in experience. Building context: tower losses are even; no barracks have fallen yet. Recent fight context: last recent fight was favorable. Vision context: many recent ward or deward events. Recent team growth is large lead in gold and overwhelming lead in experience. Secondary pressure also suggests Vision.</think>\n<answer>Roshan, Vision</answer>",
+  "semantic_state": {
+    "decision_context": [
+      "Use only the visible historical state above.",
+      "Prefer objectives after favorable fights or map-control gains.",
+      "Respect defensive pressure when own structures are threatened.",
+      "Use Vision or Rune as secondary actions when they support the main plan."
+    ],
+    "enemy_profile": {
+      "heroes": [
+        "Riki",
+        "Axe",
+        "Razor",
+        "Silencer",
+        "Venomancer"
+      ],
+      "most_farmed_heroes": [
+        {
+          "farm_level": "very high",
+          "hero": "Razor",
+          "key_items": [
+            "Satanic",
+            "Boots of Travel",
+            "Black King Bar"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "bottom",
+          "role": "safe-lane/core-side role"
+        },
+        {
+          "farm_level": "high",
+          "hero": "Riki",
+          "key_items": [
+            "Aghanim's Shard",
+            "Crystalys",
+            "Black King Bar"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "mid",
+          "role": "mid role"
+        }
+      ],
+      "recent_critical_items": [
+        "Black King Bar",
+        "Aghanim's Scepter",
+        "Glimmer Cape"
+      ],
+      "strongest_gold_heroes": [
+        {
+          "development": "very high",
+          "hero": "Razor",
+          "key_items": [
+            "Satanic",
+            "Boots of Travel",
+            "Black King Bar"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "bottom",
+          "role": "safe-lane/core-side role"
+        },
+        {
+          "development": "very high",
+          "hero": "Riki",
+          "key_items": [
+            "Aghanim's Shard",
+            "Crystalys",
+            "Black King Bar"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "mid",
+          "role": "mid role"
+        }
+      ]
+    },
+    "match": {
+      "enemy_team": "Dire",
+      "match_id": 8842283685,
+      "perspective_team": "Radiant",
+      "phase": "late",
+      "time": "41.5 minutes"
+    },
+    "overall_situation": {
+      "building_notes": [
+        "tower losses are even",
+        "no barracks have fallen yet"
+      ],
+      "gold_status": "large lead",
+      "roshan_history": "Roshan has not been secured yet",
+      "xp_status": "overwhelming deficit"
+    },
+    "recent_map_events": {
+      "recent_enemy_kills": [
+        "Tidehunter",
+        "Arc Warden",
+        "Techies"
+      ],
+      "recent_fight": {
+        "casualty_trade": "slightly favorable casualty trade",
+        "gold_trade": "roughly even",
+        "summary": "last recent fight was favorable"
+      },
+      "recent_objectives": [],
+      "recent_team_kills": [
+        "Axe",
+        "Venomancer",
+        "Razor"
+      ],
+      "rune_activity": {
+        "latest_runes": [
+          "bounty rune",
+          "haste rune",
+          "bounty rune"
+        ],
+        "summary": "a few recent rune pickups"
+      },
+      "vision_activity": {
+        "latest_events": [
+          {
+            "area": "south-east jungle or bottom-side area",
+            "event": "sentry ward placed",
+            "hero": "Ring Master"
+          },
+          {
+            "area": "north-west jungle or top-side area",
+            "event": "observer ward placed",
+            "hero": "Ring Master"
+          },
+          {
+            "area": "river or central map area",
+            "event": "sentry ward removed or expired",
+            "hero": "Ring Master"
+          },
+          {
+            "area": "river or central map area",
+            "event": "sentry ward removed or expired",
+            "hero": "Ring Master"
+          },
+          {
+            "area": "south-west jungle or bottom-side area",
+            "event": "observer ward placed",
+            "hero": "Ring Master"
+          }
+        ],
+        "summary": "many recent ward or deward events"
+      }
+    },
+    "team_profile": {
+      "heroes": [
+        "Ring Master",
+        "Tidehunter",
+        "Phantom Lancer",
+        "Techies",
+        "Arc Warden"
+      ],
+      "most_farmed_heroes": [
+        {
+          "farm_level": "very high",
+          "hero": "Phantom Lancer",
+          "key_items": [
+            "Manta",
+            "Aghanim's Scepter",
+            "Aghanim's Shard"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "top",
+          "role": "safe-lane/core-side role"
+        },
+        {
+          "farm_level": "high",
+          "hero": "Arc Warden",
+          "key_items": [
+            "Force Staff",
+            "Hurricane Pike",
+            "Aghanim's Shard"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "mid",
+          "role": "mid role"
+        }
+      ],
+      "recent_critical_items": [
+        "Aghanim's Shard"
+      ],
+      "recent_growth": {
+        "farm": "very high",
+        "gold": "large lead",
+        "xp": "overwhelming lead"
+      },
+      "strongest_gold_heroes": [
+        {
+          "development": "very high",
+          "hero": "Arc Warden",
+          "key_items": [
+            "Force Staff",
+            "Hurricane Pike",
+            "Aghanim's Shard"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "mid",
+          "role": "mid role"
+        },
+        {
+          "development": "very high",
+          "hero": "Phantom Lancer",
+          "key_items": [
+            "Manta",
+            "Aghanim's Scepter",
+            "Aghanim's Shard"
+          ],
+          "kill_involvement": "many kills so far",
+          "lane": "top",
+          "role": "safe-lane/core-side role"
+        }
+      ]
+    }
+  },
+  "raw_numeric_state_for_audit": {
+    "enemy_hero_ids": [
+      32,
+      2,
+      15,
+      75,
+      40
+    ],
+    "enemy_stats": {
+      "heroes": [
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "diffusal_blade",
+              "time": 979
+            },
+            {
+              "item": "manta",
+              "time": 1478
+            },
+            {
+              "item": "aghanims_shard",
+              "time": 1602
+            },
+            {
+              "item": "lesser_crit",
+              "time": 2139
+            },
+            {
+              "item": "black_king_bar",
+              "time": 2364
+            }
+          ],
+          "gold": 21280,
+          "gold_delta_recent": 1070,
+          "hero_id": 32,
+          "lane": 2,
+          "lane_role": 2,
+          "last_hits": 161,
+          "lh_delta_recent": 12,
+          "total_kills_so_far": 17,
+          "xp": 41884,
+          "xp_delta_recent": 2060
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "blink",
+              "time": 1288
+            }
+          ],
+          "gold": 14228,
+          "gold_delta_recent": 1483,
+          "hero_id": 2,
+          "lane": 1,
+          "lane_role": 3,
+          "last_hits": 152,
+          "lh_delta_recent": 5,
+          "total_kills_so_far": 0,
+          "xp": 18681,
+          "xp_delta_recent": 840
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "manta",
+              "time": 1117
+            },
+            {
+              "item": "lesser_crit",
+              "time": 1304
+            },
+            {
+              "item": "satanic",
+              "time": 1734
+            },
+            {
+              "item": "travel_boots",
+              "time": 1928
+            },
+            {
+              "item": "black_king_bar",
+              "time": 2171
+            }
+          ],
+          "gold": 24277,
+          "gold_delta_recent": 2401,
+          "hero_id": 15,
+          "lane": 3,
+          "lane_role": 1,
+          "last_hits": 275,
+          "lh_delta_recent": 19,
+          "total_kills_so_far": 15,
+          "xp": 43176,
+          "xp_delta_recent": 5902
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "glimmer_cape",
+              "time": 1238
+            },
+            {
+              "item": "force_staff",
+              "time": 1708
+            },
+            {
+              "item": "ultimate_scepter",
+              "time": 2387
+            }
+          ],
+          "gold": 12530,
+          "gold_delta_recent": 1288,
+          "hero_id": 75,
+          "lane": 3,
+          "lane_role": 1,
+          "last_hits": 57,
+          "lh_delta_recent": 3,
+          "total_kills_so_far": 1,
+          "xp": 17309,
+          "xp_delta_recent": 1380
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "aghanims_shard",
+              "time": 2100
+            },
+            {
+              "item": "glimmer_cape",
+              "time": 2420
+            }
+          ],
+          "gold": 12742,
+          "gold_delta_recent": 1116,
+          "hero_id": 40,
+          "lane": 1,
+          "lane_role": 3,
+          "last_hits": 86,
+          "lh_delta_recent": 16,
+          "total_kills_so_far": 4,
+          "xp": 19773,
+          "xp_delta_recent": 1802
+        }
+      ],
+      "recent_critical_item_pickups": [
+        {
+          "item": "black_king_bar",
+          "time": 2364
+        },
+        {
+          "item": "ultimate_scepter",
+          "time": 2387
+        },
+        {
+          "item": "glimmer_cape",
+          "time": 2420
+        }
+      ],
+      "recent_gold_delta": 7358,
+      "recent_lh_delta": 55,
+      "recent_xp_delta": 11984,
+      "total_gold": 85057,
+      "total_last_hits": 731,
+      "total_xp": 140823
+    },
+    "enemy_team": "Dire",
+    "game_phase": "late",
+    "map_objective_counts": {
+      "dire": {
+        "ancient_lost": 0,
+        "barracks_lost": 0,
+        "bot_towers_lost": 1,
+        "mid_towers_lost": 1,
+        "top_towers_lost": 2
+      },
+      "radiant": {
+        "ancient_lost": 0,
+        "barracks_lost": 0,
+        "bot_towers_lost": 2,
+        "mid_towers_lost": 1,
+        "top_towers_lost": 1
+      },
+      "roshan_kills": 0
+    },
+    "match_id": 8842283685,
+    "num_past_teamfights": 9,
+    "perspective_team": "Radiant",
+    "radiant_win": true,
+    "recent_enemy_kills": [
+      {
+        "killer_hero_id": 15,
+        "time": 2412,
+        "victim": "npc_dota_hero_tidehunter"
+      },
+      {
+        "killer_hero_id": 15,
+        "time": 2421,
+        "victim": "npc_dota_hero_arc_warden"
+      },
+      {
+        "killer_hero_id": 32,
+        "time": 2465,
+        "victim": "npc_dota_hero_techies"
+      }
+    ],
+    "recent_objectives": [],
+    "recent_rune_events": [
+      {
+        "hero_id": 131,
+        "key": "5",
+        "time": 2322
+      },
+      {
+        "hero_id": 131,
+        "key": "1",
+        "time": 2409
+      },
+      {
+        "hero_id": 113,
+        "key": "5",
+        "time": 2419
+      }
+    ],
+    "recent_team_kills": [
+      {
+        "killer_hero_id": 113,
+        "time": 2408,
+        "victim": "npc_dota_hero_axe"
+      },
+      {
+        "killer_hero_id": 131,
+        "time": 2420,
+        "victim": "npc_dota_hero_venomancer"
+      },
+      {
+        "killer_hero_id": 113,
+        "time": 2424,
+        "victim": "npc_dota_hero_razor"
+      }
+    ],
+    "recent_teamfights": [
+      {
+        "deaths": 5,
+        "end": 2439,
+        "enemy_deaths": 3,
+        "enemy_gold_delta": 1541,
+        "enemy_xp_delta": 7036,
+        "start": 2393,
+        "team_deaths": 2,
+        "team_gold_delta": 2492,
+        "team_xp_delta": 10205
+      }
+    ],
+    "recent_vision_events": [
+      {
+        "hero_id": 131,
+        "key": "[129,98]",
+        "time": 2319,
+        "type": "obs_log",
+        "x": 129,
+        "y": 97.5
+      },
+      {
+        "hero_id": 131,
+        "key": "[118,94]",
+        "time": 2329,
+        "type": "sen_log",
+        "x": 118,
+        "y": 94
+      },
+      {
+        "hero_id": 131,
+        "key": "[137,95]",
+        "time": 2333,
+        "type": "sen_log",
+        "x": 137.2,
+        "y": 94.6
+      },
+      {
+        "hero_id": 131,
+        "key": "[93,143]",
+        "time": 2384,
+        "type": "obs_log",
+        "x": 92.5,
+        "y": 142.6
+      },
+      {
+        "attackername": "npc_dota_hero_ringmaster",
+        "hero_id": 131,
+        "key": "[114,118]",
+        "time": 2403,
+        "type": "sen_left_log",
+        "x": 114,
+        "y": 118.3
+      },
+      {
+        "attackername": "npc_dota_hero_ringmaster",
+        "hero_id": 131,
+        "key": "[121,128]",
+        "time": 2433,
+        "type": "sen_left_log",
+        "x": 121.3,
+        "y": 128.4
+      },
+      {
+        "hero_id": 131,
+        "key": "[118,94]",
+        "time": 2434,
+        "type": "obs_log",
+        "x": 117.7,
+        "y": 94
+      }
+    ],
+    "team_building_pressure": {
+      "enemy_ancient_lost": 0,
+      "enemy_barracks_lost": 0,
+      "enemy_towers_lost": 4,
+      "own_ancient_lost": 0,
+      "own_barracks_lost": 0,
+      "own_towers_lost": 4
+    },
+    "team_gold_advantage": 8289,
+    "team_hero_ids": [
+      131,
+      29,
+      12,
+      105,
+      113
+    ],
+    "team_stats": {
+      "heroes": [
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "force_staff",
+              "time": 1928
+            },
+            {
+              "item": "glimmer_cape",
+              "time": 2187
+            }
+          ],
+          "gold": 15441,
+          "gold_delta_recent": 1497,
+          "hero_id": 131,
+          "lane": 1,
+          "lane_role": 1,
+          "last_hits": 65,
+          "lh_delta_recent": 5,
+          "total_kills_so_far": 8,
+          "xp": 25831,
+          "xp_delta_recent": 2102
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "blink",
+              "time": 1514
+            },
+            {
+              "item": "aghanims_shard",
+              "time": 1873
+            }
+          ],
+          "gold": 12464,
+          "gold_delta_recent": 1125,
+          "hero_id": 29,
+          "lane": 3,
+          "lane_role": 3,
+          "last_hits": 96,
+          "lh_delta_recent": 5,
+          "total_kills_so_far": 3,
+          "xp": 19837,
+          "xp_delta_recent": 1205
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "manta",
+              "time": 1030
+            },
+            {
+              "item": "ultimate_scepter",
+              "time": 1392
+            },
+            {
+              "item": "aghanims_shard",
+              "time": 1582
+            }
+          ],
+          "gold": 23433,
+          "gold_delta_recent": 3300,
+          "hero_id": 12,
+          "lane": 1,
+          "lane_role": 1,
+          "last_hits": 413,
+          "lh_delta_recent": 55,
+          "total_kills_so_far": 4,
+          "xp": 31620,
+          "xp_delta_recent": 5338
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "force_staff",
+              "time": 1500
+            }
+          ],
+          "gold": 13779,
+          "gold_delta_recent": 876,
+          "hero_id": 105,
+          "lane": 3,
+          "lane_role": 3,
+          "last_hits": 60,
+          "lh_delta_recent": 1,
+          "total_kills_so_far": 8,
+          "xp": 22300,
+          "xp_delta_recent": 5364
+        },
+        {
+          "buybacks_so_far": 0,
+          "critical_items": [
+            {
+              "item": "ultimate_scepter",
+              "time": 1212
+            },
+            {
+              "item": "travel_boots",
+              "time": 1419
+            },
+            {
+              "item": "orchid",
+              "time": 1689
+            },
+            {
+              "item": "force_staff",
+              "time": 1821
+            },
+            {
+              "item": "hurricane_pike",
+              "time": 1969
+            },
+            {
+              "item": "aghanims_shard",
+              "time": 2397
+            }
+          ],
+          "gold": 28229,
+          "gold_delta_recent": 2744,
+          "hero_id": 113,
+          "lane": 2,
+          "lane_role": 2,
+          "last_hits": 259,
+          "lh_delta_recent": 20,
+          "total_kills_so_far": 16,
+          "xp": 28711,
+          "xp_delta_recent": 2233
+        }
+      ],
+      "recent_critical_item_pickups": [
+        {
+          "item": "aghanims_shard",
+          "time": 2397
+        }
+      ],
+      "recent_gold_delta": 9542,
+      "recent_lh_delta": 86,
+      "recent_xp_delta": 16242,
+      "total_gold": 93346,
+      "total_last_hits": 893,
+      "total_xp": 128299
+    },
+    "team_xp_advantage": -12524,
+    "time_min": 41.5,
+    "time_sec": 2490
+  },
+  "sample": {
+    "sample_id": "opendota_v3_8842283685_radiant_t02490",
+    "dataset": "opendota_pro_tig_v3_filtered",
+    "split": "train",
+    "match_id": 8842283685,
+    "t": 2490,
+    "team": "Radiant",
+    "primary_action": "Roshan",
+    "secondary_actions": [
+      "Vision"
+    ],
+    "team_result": "loss",
+    "action_success": "success",
+    "label_quality": "high",
+    "sample_weight": 0.8,
+    "quality_reasons": [
+      "medium_match_quality"
+    ]
+  },
+  "opendota_source_excerpt": {
+    "raw_path": "data_opendota/opendota_pro_200/raw_matches/8842283685.json",
+    "future_window": 120,
+    "history_window": 180,
+    "delta_window": 180,
+    "label_evidence": {
+      "action": "Roshan",
+      "confidence": 0.807,
+      "description": "Radiant secured Roshan-related objective",
+      "details": {
+        "actor": "Radiant",
+        "building_owner": null,
+        "description": "Radiant secured Roshan-related objective",
+        "kind": "roshan",
+        "lane": null,
+        "time": 2588
+      },
+      "event_time": 2588,
+      "fill_start": 2468,
+      "fill_window": 120,
+      "priority": 84,
+      "source": "future_roshan",
+      "team": "Radiant",
+      "time": 2490
+    },
+    "future_summary": {
+      "enemy_kills": [],
+      "objectives": [
+        {
+          "actor": "Radiant",
+          "building_owner": null,
+          "description": "Radiant secured Roshan-related objective",
+          "kind": "roshan",
+          "lane": null,
+          "time": 2588
+        },
+        {
+          "actor": "Radiant",
+          "building_owner": null,
+          "description": "CHAT_MESSAGE_AEGIS: CHAT_MESSAGE_AEGIS",
+          "kind": "CHAT_MESSAGE_AEGIS",
+          "lane": null,
+          "time": 2589
+        }
+      ],
+      "perspective_team": "Radiant",
+      "team_kills": [],
+      "teamfights": [],
+      "window": [
+        2490,
+        2610
+      ]
+    }
+  },
+  "messages": [
+    {
+      "content": "Given the real-time Dota 2 game state, act as the macro-strategy assistant for the perspective team and provide a decision suggestion.\n\n# Game State\n<game_state>\n{\n  \"decision_context\": [\n    \"Use only the visible historical state above.\",\n    \"Prefer objectives after favorable fights or map-control gains.\",\n    \"Respect defensive pressure when own structures are threatened.\",\n    \"Use Vision or Rune as secondary actions when they support the main plan.\"\n  ],\n  \"enemy_profile\": {\n    \"heroes\": [\n      \"Riki\",\n      \"Axe\",\n      \"Razor\",\n      \"Silencer\",\n      \"Venomancer\"\n    ],\n    \"most_farmed_heroes\": [\n      {\n        \"farm_level\": \"very high\",\n        \"hero\": \"Razor\",\n        \"key_items\": [\n          \"Satanic\",\n          \"Boots of Travel\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"bottom\",\n        \"role\": \"safe-lane/core-side role\"\n      },\n      {\n        \"farm_level\": \"high\",\n        \"hero\": \"Riki\",\n        \"key_items\": [\n          \"Aghanim's Shard\",\n          \"Crystalys\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      }\n    ],\n    \"recent_critical_items\": [\n      \"Black King Bar\",\n      \"Aghanim's Scepter\",\n      \"Glimmer Cape\"\n    ],\n    \"strongest_gold_heroes\": [\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Razor\",\n        \"key_items\": [\n          \"Satanic\",\n          \"Boots of Travel\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"bottom\",\n        \"role\": \"safe-lane/core-side role\"\n      },\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Riki\",\n        \"key_items\": [\n          \"Aghanim's Shard\",\n          \"Crystalys\",\n          \"Black King Bar\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      }\n    ]\n  },\n  \"match\": {\n    \"enemy_team\": \"Dire\",\n    \"match_id\": 8842283685,\n    \"perspective_team\": \"Radiant\",\n    \"phase\": \"late\",\n    \"time\": \"41.5 minutes\"\n  },\n  \"overall_situation\": {\n    \"building_notes\": [\n      \"tower losses are even\",\n      \"no barracks have fallen yet\"\n    ],\n    \"gold_status\": \"large lead\",\n    \"roshan_history\": \"Roshan has not been secured yet\",\n    \"xp_status\": \"overwhelming deficit\"\n  },\n  \"recent_map_events\": {\n    \"recent_enemy_kills\": [\n      \"Tidehunter\",\n      \"Arc Warden\",\n      \"Techies\"\n    ],\n    \"recent_fight\": {\n      \"casualty_trade\": \"slightly favorable casualty trade\",\n      \"gold_trade\": \"roughly even\",\n      \"summary\": \"last recent fight was favorable\"\n    },\n    \"recent_objectives\": [],\n    \"recent_team_kills\": [\n      \"Axe\",\n      \"Venomancer\",\n      \"Razor\"\n    ],\n    \"rune_activity\": {\n      \"latest_runes\": [\n        \"bounty rune\",\n        \"haste rune\",\n        \"bounty rune\"\n      ],\n      \"summary\": \"a few recent rune pickups\"\n    },\n    \"vision_activity\": {\n      \"latest_events\": [\n        {\n          \"area\": \"south-east jungle or bottom-side area\",\n          \"event\": \"sentry ward placed\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"north-west jungle or top-side area\",\n          \"event\": \"observer ward placed\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"river or central map area\",\n          \"event\": \"sentry ward removed or expired\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"river or central map area\",\n          \"event\": \"sentry ward removed or expired\",\n          \"hero\": \"Ring Master\"\n        },\n        {\n          \"area\": \"south-west jungle or bottom-side area\",\n          \"event\": \"observer ward placed\",\n          \"hero\": \"Ring Master\"\n        }\n      ],\n      \"summary\": \"many recent ward or deward events\"\n    }\n  },\n  \"team_profile\": {\n    \"heroes\": [\n      \"Ring Master\",\n      \"Tidehunter\",\n      \"Phantom Lancer\",\n      \"Techies\",\n      \"Arc Warden\"\n    ],\n    \"most_farmed_heroes\": [\n      {\n        \"farm_level\": \"very high\",\n        \"hero\": \"Phantom Lancer\",\n        \"key_items\": [\n          \"Manta\",\n          \"Aghanim's Scepter\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"top\",\n        \"role\": \"safe-lane/core-side role\"\n      },\n      {\n        \"farm_level\": \"high\",\n        \"hero\": \"Arc Warden\",\n        \"key_items\": [\n          \"Force Staff\",\n          \"Hurricane Pike\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      }\n    ],\n    \"recent_critical_items\": [\n      \"Aghanim's Shard\"\n    ],\n    \"recent_growth\": {\n      \"farm\": \"very high\",\n      \"gold\": \"large lead\",\n      \"xp\": \"overwhelming lead\"\n    },\n    \"strongest_gold_heroes\": [\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Arc Warden\",\n        \"key_items\": [\n          \"Force Staff\",\n          \"Hurricane Pike\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"mid\",\n        \"role\": \"mid role\"\n      },\n      {\n        \"development\": \"very high\",\n        \"hero\": \"Phantom Lancer\",\n        \"key_items\": [\n          \"Manta\",\n          \"Aghanim's Scepter\",\n          \"Aghanim's Shard\"\n        ],\n        \"kill_involvement\": \"many kills so far\",\n        \"lane\": \"top\",\n        \"role\": \"safe-lane/core-side role\"\n      }\n    ]\n  }\n}\n</game_state>\n\n# Thinking Aspects\nAnalyze map state, hero development, economy, tower status, objective timing, vision, recent fights, team composition, risk-reward balance, and special scenarios such as advantage, disadvantage, Roshan contest, high-ground defense, and base race.\n\n# Decision Selection\nAfter reasoning, choose the closest 1-2 non-mutually-exclusive actions from the candidate actions. Put reasoning inside <think></think>. Put action suggestions separated by \",\" inside <answer></answer>.\n\n<action_candidates>\nRoshan, Push Top Tower, Push Mid Tower, Push Bot Tower, Push Barracks, Push Ancient, Defend Top Tower, Defend Mid Tower, Defend Bot Tower, Defend Barracks, Defend Ancient, Team Fight, Pickoff, Vision, Rune, Farm\n</action_candidates>",
+      "role": "user"
+    },
+    {
+      "content": "<think>In the late game, the best macro action is Roshan. Objective timing and recent map control make Roshan the highest-value neutral objective. The perspective team has a large lead in gold and a overwhelming deficit in experience. Building context: tower losses are even; no barracks have fallen yet. Recent fight context: last recent fight was favorable. Vision context: many recent ward or deward events. Recent team growth is large lead in gold and overwhelming lead in experience. Secondary pressure also suggests Vision.</think>\n<answer>Roshan, Vision</answer>",
+      "role": "assistant"
+    }
+  ]
+}

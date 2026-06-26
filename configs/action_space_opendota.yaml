@@ -1,0 +1,11 @@
+actions:
+  - name: Team Fight
+    description: Engage or prepare around a multi-hero fight.
+  - name: Push Tower
+    description: Pressure or destroy an enemy tower or barracks.
+  - name: Defend Tower
+    description: Respond to enemy tower or barracks pressure.
+  - name: Roshan
+    description: Contest or secure Roshan.
+  - name: Farm
+    description: Prioritize resource growth when no immediate fight/objective is dominant.

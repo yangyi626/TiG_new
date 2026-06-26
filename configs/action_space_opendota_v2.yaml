@@ -1,0 +1,33 @@
+actions:
+  - name: Roshan
+    description: Secure or contest Roshan as the dominant macro objective.
+  - name: Push Top Tower
+    description: Pressure or destroy an enemy top-lane tower.
+  - name: Push Mid Tower
+    description: Pressure or destroy an enemy mid-lane tower.
+  - name: Push Bot Tower
+    description: Pressure or destroy an enemy bottom-lane tower.
+  - name: Push Barracks
+    description: Pressure or destroy enemy barracks.
+  - name: Push Ancient
+    description: End the game by attacking the enemy Ancient.
+  - name: Defend Top Tower
+    description: Respond to pressure on an allied top-lane tower.
+  - name: Defend Mid Tower
+    description: Respond to pressure on an allied mid-lane tower.
+  - name: Defend Bot Tower
+    description: Respond to pressure on an allied bottom-lane tower.
+  - name: Defend Barracks
+    description: Defend allied barracks or high ground structures.
+  - name: Defend Ancient
+    description: Defend the allied Ancient or final base structures.
+  - name: Team Fight
+    description: Engage, prepare for, or respond to a multi-hero fight.
+  - name: Pickoff
+    description: Find or convert an isolated hero kill outside a large team fight.
+  - name: Vision
+    description: Place or remove wards to establish map control.
+  - name: Rune
+    description: Prioritize bounty, power, wisdom, or other rune control.
+  - name: Farm
+    description: Prioritize lane or jungle resource growth when no higher-priority objective dominates.

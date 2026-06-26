@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local configuration
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and run metadata
+logs/
+*.log
+*.out
+*.err
+*.exitcode
+
+# Local datasets and downloadable archives
+data_opendota/
+data_tig/
+*.tar
+*.tar.*
+*.zip
+
+# Training/evaluation outputs and model artifacts
+outputs/
+wandb/
+runs/
+mlruns/
+checkpoints/
+checkpoint-*/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# Generated reports or bulky local artifacts
+docs/*.pdf
+*.parquet
+*.arrow
+*.npy
+*.npz
